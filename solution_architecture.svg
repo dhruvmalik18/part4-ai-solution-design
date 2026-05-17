@@ -1,0 +1,102 @@
+<svg width="100%" viewBox="0 0 680 620" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>AI Medical Image Triage System Architecture</title>
+  <desc>End-to-end pipeline from hospital image capture through EfficientNet-B4 model inference to radiologist worklist prioritisation</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Row 1: Data Sources -->
+  <text font-size="12" fill="#666" x="340" y="30" text-anchor="middle">Data sources</text>
+
+  <!-- Hospital PACS -->
+  <rect x="40" y="42" width="130" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+  <text font-size="13" font-weight="500" fill="#085041" x="105" y="65" text-anchor="middle">Hospital PACS</text>
+  <text font-size="11" fill="#0F6E56" x="105" y="82" text-anchor="middle">X-ray / CT scans</text>
+
+  <!-- Public datasets -->
+  <rect x="200" y="42" width="130" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+  <text font-size="13" font-weight="500" fill="#085041" x="265" y="65" text-anchor="middle">Public datasets</text>
+  <text font-size="11" fill="#0F6E56" x="265" y="82" text-anchor="middle">ChestX-ray14, CheXpert</text>
+
+  <!-- Patient metadata -->
+  <rect x="360" y="42" width="130" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+  <text font-size="13" font-weight="500" fill="#085041" x="425" y="65" text-anchor="middle">Patient metadata</text>
+  <text font-size="11" fill="#0F6E56" x="425" y="82" text-anchor="middle">Age, sex, history</text>
+
+  <!-- Radiologist labels -->
+  <rect x="510" y="42" width="130" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+  <text font-size="13" font-weight="500" fill="#085041" x="575" y="65" text-anchor="middle">Radiologist labels</text>
+  <text font-size="11" fill="#0F6E56" x="575" y="82" text-anchor="middle">Triage priority class</text>
+
+  <!-- Arrows down and connect -->
+  <line x1="105" y1="94" x2="105" y2="155" stroke="#888" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="265" y1="94" x2="265" y2="155" stroke="#888" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="425" y1="94" x2="425" y2="155" stroke="#888" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="575" y1="94" x2="575" y2="155" stroke="#888" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="105" y1="155" x2="575" y2="155" stroke="#888" stroke-width="0.5" fill="none"/>
+  <line x1="340" y1="155" x2="340" y2="175" stroke="#888" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: Preprocessing -->
+  <text font-size="12" fill="#666" x="340" y="168" text-anchor="middle">Preprocessing</text>
+  <rect x="130" y="178" width="420" height="52" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+  <text font-size="13" font-weight="500" fill="#26215C" x="340" y="200" text-anchor="middle">Data preprocessing pipeline</text>
+  <text font-size="11" fill="#534AB7" x="340" y="218" text-anchor="middle">DICOM de-identification · normalisation · histogram equalisation · augmentation · resize 224x224</text>
+  <line x1="340" y1="230" x2="340" y2="270" stroke="#888" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Row 3: Model -->
+  <text font-size="12" fill="#666" x="340" y="263" text-anchor="middle">Model</text>
+  <rect x="130" y="273" width="180" height="68" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/>
+  <text font-size="13" font-weight="500" fill="#042C53" x="220" y="298" text-anchor="middle">EfficientNet-B4</text>
+  <text font-size="11" fill="#185FA5" x="220" y="314" text-anchor="middle">ImageNet pre-trained</text>
+  <text font-size="11" fill="#185FA5" x="220" y="328" text-anchor="middle">Transfer learning</text>
+
+  <rect x="370" y="273" width="180" height="68" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.8"/>
+  <text font-size="13" font-weight="500" fill="#042C53" x="460" y="298" text-anchor="middle">Classification head</text>
+  <text font-size="11" fill="#185FA5" x="460" y="314" text-anchor="middle">Dense 256 + Dropout</text>
+  <text font-size="11" fill="#185FA5" x="460" y="328" text-anchor="middle">Softmax (4 classes)</text>
+
+  <line x1="310" y1="307" x2="370" y2="307" stroke="#888" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="460" y1="341" x2="460" y2="390" stroke="#888" stroke-width="0.5" fill="none"/>
+  <line x1="220" y1="341" x2="220" y2="390" stroke="#888" stroke-width="0.5" fill="none"/>
+  <line x1="220" y1="390" x2="460" y2="390" stroke="#888" stroke-width="0.5" fill="none"/>
+  <line x1="340" y1="390" x2="340" y2="410" stroke="#888" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Row 4: Output -->
+  <text font-size="12" fill="#666" x="340" y="403" text-anchor="middle">Triage output</text>
+
+  <rect x="40" y="413" width="130" height="52" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.8"/>
+  <text font-size="13" font-weight="500" fill="#501313" x="105" y="436" text-anchor="middle">Critical</text>
+  <text font-size="11" fill="#A32D2D" x="105" y="453" text-anchor="middle">Immediate review</text>
+
+  <rect x="200" y="413" width="130" height="52" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+  <text font-size="13" font-weight="500" fill="#412402" x="265" y="436" text-anchor="middle">Urgent</text>
+  <text font-size="11" fill="#854F0B" x="265" y="453" text-anchor="middle">Review within 4 hrs</text>
+
+  <rect x="360" y="413" width="130" height="52" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+  <text font-size="13" font-weight="500" fill="#2C2C2A" x="425" y="436" text-anchor="middle">Routine</text>
+  <text font-size="11" fill="#5F5E5A" x="425" y="453" text-anchor="middle">Standard queue</text>
+
+  <rect x="510" y="413" width="130" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+  <text font-size="13" font-weight="500" fill="#04342C" x="575" y="436" text-anchor="middle">Normal</text>
+  <text font-size="11" fill="#0F6E56" x="575" y="453" text-anchor="middle">Low priority</text>
+
+  <line x1="340" y1="410" x2="105" y2="413" stroke="#888" stroke-width="1" marker-end="url(#arrow)" fill="none"/>
+  <line x1="340" y1="410" x2="265" y2="413" stroke="#888" stroke-width="1" marker-end="url(#arrow)" fill="none"/>
+  <line x1="340" y1="410" x2="425" y2="413" stroke="#888" stroke-width="1" marker-end="url(#arrow)" fill="none"/>
+  <line x1="340" y1="410" x2="575" y2="413" stroke="#888" stroke-width="1" marker-end="url(#arrow)" fill="none"/>
+
+  <line x1="105" y1="465" x2="105" y2="510" stroke="#888" stroke-width="0.5" fill="none"/>
+  <line x1="265" y1="465" x2="265" y2="510" stroke="#888" stroke-width="0.5" fill="none"/>
+  <line x1="425" y1="465" x2="425" y2="510" stroke="#888" stroke-width="0.5" fill="none"/>
+  <line x1="575" y1="465" x2="575" y2="510" stroke="#888" stroke-width="0.5" fill="none"/>
+  <line x1="105" y1="510" x2="575" y2="510" stroke="#888" stroke-width="0.5" fill="none"/>
+  <line x1="340" y1="510" x2="340" y2="525" stroke="#888" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Row 5: Radiologist -->
+  <text font-size="12" fill="#666" x="340" y="518" text-anchor="middle">Human oversight</text>
+  <rect x="130" y="528" width="420" height="52" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.8"/>
+  <text font-size="13" font-weight="500" fill="#26215C" x="340" y="550" text-anchor="middle">Radiologist worklist (PACS integration)</text>
+  <text font-size="11" fill="#534AB7" x="340" y="568" text-anchor="middle">AI-prioritised queue · mandatory human review for Critical · confidence score displayed</text>
+</svg>
